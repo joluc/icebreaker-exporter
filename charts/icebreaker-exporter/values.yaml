@@ -38,3 +38,11 @@ grafanaDashboards:
   enabled: false
   labels: {}
   #  grafana_dashboard: "1"
+
+resources: {}
+
+nodeSelector: {}
+
+affinity: {}
+
+tolerations: []

@@ -16,6 +16,20 @@ entries:
     - https://github.com/joluc/icebreaker-exporter/releases/download/icebreaker-exporter-0.2.0/icebreaker-exporter-0.2.0.tgz
     version: 0.2.0
   - apiVersion: v2
+    appVersion: 0.2.0
+    created: "2026-08-05T22:24:35.861756236Z"
+    description: A Prometheus exporter for tracking Nordic icebreakers via the Digitraffic
+      API
+    digest: 02aeeaaab76ede47ac8e85ebd8e57108591f6af35c25e7da8e454c76994313a8
+    maintainers:
+    - name: joluc
+      url: https://github.com/joluc
+    name: icebreaker-exporter
+    type: application
+    urls:
+    - https://github.com/joluc/icebreaker-exporter/releases/download/icebreaker-exporter-0.1.1/icebreaker-exporter-0.1.1.tgz
+    version: 0.1.1
+  - apiVersion: v2
     appVersion: 0.1.0
     created: "2026-02-20T14:26:48.048785356Z"
     description: A Prometheus exporter for tracking Nordic icebreakers via the Digitraffic
@@ -29,4 +43,4 @@ entries:
     urls:
     - https://github.com/joluc/icebreaker-exporter/releases/download/icebreaker-exporter-0.1.0/icebreaker-exporter-0.1.0.tgz
     version: 0.1.0
-generated: "2026-02-23T14:00:13.737403411Z"
+generated: "2026-08-05T22:24:35.861766526Z"

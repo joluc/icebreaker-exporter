@@ -116,3 +116,46 @@ func TestSelectIcebreakerPositions(t *testing.T) {
 		t.Errorf("expected NavStat=5 for Kontio, got %d", positions[0].NavigationStatus)
 	}
 }
+
+// Digitraffic's AIS "timestamp" is the UTC second (0-59) of the report; the Unix time
+// is "timestampExternal" in milliseconds.
+func TestExtractLocationsDigitrafficTimestamp(t *testing.T) {
+	payload := map[string]any{
+		"features": []any{
+			map[string]any{
+				"mmsi": 230245000,
+				"geometry": map[string]any{
+					"coordinates": []any{26.945613, 60.47781},
+				},
+				"properties": map[string]any{
+					"mmsi":              230245000,
+					"sog":               0.0,
+					"navStat":           5,
+					"timestamp":         9,
+					"timestampExternal": int64(1798579510234),
+				},
+			},
+			map[string]any{
+				"mmsi": 230251000,
+				"geometry": map[string]any{
+					"coordinates": []any{24.97, 60.17},
+				},
+				"properties": map[string]any{
+					"mmsi":      230251000,
+					"timestamp": 30,
+				},
+			},
+		},
+	}
+
+	locations := ExtractLocations(payload)
+	if len(locations) != 2 {
+		t.Fatalf("expected 2 locations, got %d", len(locations))
+	}
+	if locations[0].Timestamp != 1798579510 {
+		t.Errorf("expected timestampExternal in seconds (1798579510), got %d", locations[0].Timestamp)
+	}
+	if locations[1].Timestamp != 0 {
+		t.Errorf("a bare UTC second must not be taken as a Unix time, got %d", locations[1].Timestamp)
+	}
+}

@@ -159,9 +159,9 @@ func parseGeoJSONLocation(item map[string]any) (models.LocationRecord, bool) {
 		name = getString(item, "name", "vesselName")
 	}
 
-	ts := getTimestamp(properties, "timestamp", "time", "locUpdateTimestamp")
+	ts := getTimestamp(properties, "timestampExternal", "locUpdateTimestamp", "time", "timestamp")
 	if ts == 0 {
-		ts = getTimestamp(item, "timestamp", "time", "locUpdateTimestamp")
+		ts = getTimestamp(item, "timestampExternal", "locUpdateTimestamp", "time", "timestamp")
 	}
 
 	// Extract AIS movement fields from properties
@@ -223,7 +223,7 @@ func parseFlatLocation(item map[string]any) (models.LocationRecord, bool) {
 		return models.LocationRecord{}, false
 	}
 
-	ts := getTimestamp(item, "timestamp", "time", "locUpdateTimestamp")
+	ts := getTimestamp(item, "timestampExternal", "locUpdateTimestamp", "time", "timestamp")
 
 	// Extract AIS movement fields
 	sog, _ := getNumber(item, "sog", "speedOverGround")
@@ -412,6 +412,9 @@ func toMMSI(value any) string {
 	return ""
 }
 
+// minEpoch (2001-09-09) separates Unix timestamps from small counters like the AIS UTC second.
+const minEpoch = 1_000_000_000
+
 func getTimestamp(item map[string]any, keys ...string) int64 {
 	if item == nil {
 		return 0
@@ -421,7 +424,9 @@ func getTimestamp(item map[string]any, keys ...string) int64 {
 		if !ok || raw == nil {
 			continue
 		}
-		if ts := toTimestamp(raw); ts > 0 {
+		// AIS "timestamp" is the UTC second (0-59) of the report, not a Unix time:
+		// only accept values that are plausible epochs.
+		if ts := toTimestamp(raw); ts >= minEpoch {
 			return ts
 		}
 	}
